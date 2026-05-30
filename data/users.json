@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "name": "Juan Diego Castillo",
+        "email": "castillojuan01277@gmail.com",
+        "password": "scrypt:32768:8:1$86neib0unk9s63PU$4a087ff3b05d91c5954621de0a36380221ec4770e350e6c83ced50874325da242c52e821bbe1161380adca5ceb792d93f59951fb6795f8ca1d1e3b949932b408"
+    },
+    {
+        "id": 2,
+        "name": "Anel Armas",
+        "email": "anelcarolina2006@gmail.com",
+        "password": "scrypt:32768:8:1$hmZNIo9Qv2TjKAMH$8745a07056aecf210b2cb209ae1ed0b9db9ff29a98155c1f3af5b3e6c483577e2e6388aaa470c4e030a86e3c7a3c9d375e12b2ec74a90c895a2c5e5674a4f917"
+    },
+    {
+        "id": 3,
+        "name": "Jesus David",
+        "email": "alofoke@gmail.com",
+        "password": "scrypt:32768:8:1$TVBktwu48I3YBa5Q$9f734ba022c1759f34feea6ba067704a6562510cf7b4e6c4c2f28a7a750e1dea2ed574e7a031f6f1d9b52461df2364ffa543c6e9b50189c55d1e32ad1ca68d1e"
+    }
+]

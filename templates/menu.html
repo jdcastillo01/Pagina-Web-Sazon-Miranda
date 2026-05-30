@@ -1,0 +1,184 @@
+{% extends "layout.html" %}
+{% block title %}Menú{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <section class="hero">
+        <h1>Sazón Miranda</h1>
+        {% if session.get('user_id') %}
+        <span class="subtitle">¡Bienvenido {{ session.get('user_name') }}!</span>
+        {% else %}
+        <span class="subtitle">¡Bienvenido!</span>
+        {% endif %}
+        <p class="subtitle">La mejor comida preparada con mucho cariño!</p>
+    </section>
+
+    <div class="grid">
+        {% for d in dishes %}
+        <div class="card"
+             onclick="openDishModal('{{ d.id }}', '{{ d.name }}', '{{ d.description }}', '{{ d.price_usd }}', '{{ d.image_path }}')">
+
+            <img src="{{ url_for('static', filename=d.image_path) }}" class="dish-image">
+
+            <div class="card-content">
+                <h3>{{ d.name }}</h3>
+                <p class="desc">{{ d.description }}</p>
+                <p class="price">${{ '%.2f'|format(d.price_usd) }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+
+<!-- ======================================================
+     MODAL PREMIUM
+====================================================== -->
+
+<div id="dishModal" class="modal">
+    <div class="modal-backdrop" onclick="closeDishModal()"></div>
+
+    <div class="modal-panel">
+
+        <h2 id="modal_title"></h2>
+        <p id="modal_desc"></p>
+
+        <img id="modal_img" style="width:100%; height:170px; object-fit:cover; border-radius:10px; margin-top:10px;">
+
+        <h3 style="margin-top:15px;">Precio: $<span id="modal_price"></span></h3>
+
+        <label style="margin-top:15px;">Cantidad:</label>
+        <input type="number" name="qty" id="qty" min="1" value="1" style="padding:12px; font-size:1.2rem; width:120px; text-align:center;">
+
+
+        <!-- FORMULARIO AÑADIR AL CARRITO -->
+        <form id="cartForm" method="POST" action="{{ url_for('add_to_cart') }}">
+
+            <input type="hidden" name="dish_id" id="cart_dish_id">
+            <input type="hidden" name="qty" id="cart_qty">
+
+            <button type="submit" class="btn-primary" onclick="addToCart(event)" style="width:100%; margin-top:15px;">
+                Añadir al carrito 🛒
+            </button>
+        </form>
+
+        <!-- Mensaje de éxito -->
+        <div id="successMessage" 
+     style="
+     display:none;
+     background:#4caf50;
+     padding:12px;
+     margin-bottom:20px;
+     text-align:center;
+     border-radius:10px;
+     font-weight:bold;
+     opacity:0;
+     transition:.3s ease;">
+     ¡Pedido añadido al carrito!
+</div>
+
+
+        <button class="btn-ghost" onclick="closeDishModal()" style="width:100%; margin-top:10px;">Cancelar</button>
+
+    </div>
+</div>
+
+
+<!-- ======================================================
+     MODAL SCRIPT
+====================================================== -->
+<script>
+
+function openDishModal(id, name, desc, price, imagePath) {
+    document.getElementById("modal_title").innerText = name;
+    document.getElementById("modal_desc").innerText = desc;
+    document.getElementById("modal_price").innerText = price;
+    document.getElementById("modal_img").src = "/static/" + imagePath;
+
+    document.getElementById("cart_dish_id").value = id;
+    
+    const modalQty = document.getElementById("qty");  // FIX
+    modalQty.value = 1;
+
+    modalQty.oninput = () => {
+        document.getElementById("cart_qty").value = modalQty.value;
+    };
+
+    document.getElementById("cart_qty").value = modalQty.value;
+
+    document.getElementById("dishModal").classList.add("active");
+}
+
+
+function closeDishModal() {
+    const modal = document.getElementById("dishModal");
+    modal.classList.add("fadeOut");
+
+    setTimeout(() => {
+        modal.classList.remove("active");
+        modal.classList.remove("fadeOut");
+    }, 350);
+}
+
+
+async function addToCart(event) {
+    event.preventDefault();
+
+    const form = document.getElementById("cartForm");
+    const formData = new FormData(form);
+
+    const res = await fetch("{{ url_for('add_to_cart') }}", {
+        method: "POST",
+        body: formData,
+        credentials: "include"
+    });
+
+    let data;
+    try {
+        data = await res.json();
+    } catch (err) {
+        console.error("Respuesta no JSON:", err);
+        alert("Debes iniciar sesion para añadir al carrito.");
+        return;
+    }
+
+    if (res.ok && data.success) {
+
+        // 🔥 CERRAR MODAL CON ANIMACIÓN
+        const modal = document.getElementById("dishModal");
+        modal.classList.add("fadeOut");
+
+        setTimeout(() => {
+            modal.classList.remove("active", "fadeOut");
+        }, 400);
+
+        // 🔥 MOSTRAR MENSAJE SUPERIOR
+        const msg = document.getElementById("successMessage");
+        msg.style.display = "block";
+        msg.style.opacity = "1";
+
+        // 🔥 OCULTAR DESPUÉS
+        setTimeout(() => {
+            msg.style.opacity = "0";
+            setTimeout(() => { msg.style.display = "none"; }, 300);
+        }, 2000);
+
+        // 🔥 ACTUALIZAR CONTADOR EN NAVBAR
+        const cartBadge = document.getElementById("cart-badge");
+        if (cartBadge && data.count !== undefined) {
+            cartBadge.innerText = data.count;
+        }
+
+    } else {
+        alert(data.error || "No se pudo añadir al carrito.");
+        console.error("Error addToCart:", data);
+    }
+}
+
+</script>
+
+
+{% endblock %}

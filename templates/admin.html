@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+
+<div class="box">
+
+  {% if not logged %}
+
+    <h2>Acceso administrativo</h2>
+
+    <form method="post" class="form">
+      <label>Contraseña:
+        <input type="password" name="password" required>
+      </label>
+      <button class="btn-primary" type="submit">Entrar</button>
+    </form>
+
+  {% else %}
+
+    <h2>Panel Administrador</h2>
+
+    <p style="padding: 13px">
+      <a class="btn-primary" href="{{ url_for('admin_orders') }}">Gestionar pedidos</a>
+      <a class="btn-primary" href="{{ url_for('admin_dishes') }}">Editar platos</a>
+      <a class="btn-primary" href="{{ url_for('admin_dashboard_ver') }}">Ir al Dashboard</a>
+      
+    </p>
+
+    <p>
+
+    </p>
+    <p>
+
+    </p>
+    <p>
+      <a class="btn-ghost" href="{{ url_for('logout') }}">Salir</a>
+    </p>
+
+  {% endif %}
+
+</div>
+
+{% endblock %}

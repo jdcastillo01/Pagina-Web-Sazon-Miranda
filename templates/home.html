@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Bienvenido{% endblock %}
+
+{% block content %}
+
+<div class="hero-container">
+    <div class="welcome-container">
+
+        <h1 class="welcome-title">¡Bienvenido a Sazon Miranda!</h1>
+        <p class="welcome-subtitle">Platos preparados con amor, frescura y el mejor sabor casero.</p>
+
+        <a href="{{ url_for('menu') }}" class="welcome-button">Ver el Menú</a>
+
+    </div>
+</div>
+
+{% endblock %}

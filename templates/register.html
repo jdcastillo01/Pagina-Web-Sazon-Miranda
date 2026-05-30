@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block title %}Registro{% endblock %}
+{% block content %}
+
+<div class="box admin-container" style="max-width:640px; margin:40px auto;">
+  <h2 class="admin-title">Crear cuenta</h2>
+
+  <form method="post" class="admin-form">
+    <label>Nombre</label>
+    <input name="name" required>
+
+    <label>Correo</label>
+    <input name="email" type="email" required>
+
+    <label>Contraseña</label>
+    <input name="password" type="password" required>
+
+    <label>Confirmar contraseña</label>
+    <input name="password2" type="password" required>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;">
+      <button class="btn-primary" type="submit">Registrar</button>
+      <a class="btn-ghost" href="{{ url_for('login') }}">¿Ya tienes cuenta?</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

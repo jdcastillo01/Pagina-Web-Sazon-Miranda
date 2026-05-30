@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block title %}Panel Administrativo{% endblock %}
+{% block content %}
+
+<div class="admin-container dashboard-container">
+
+    <h2 class="admin-title">Dashboard Administrativo</h2>
+
+    <!-- Tarjetas estadísticas -->
+    <div class="dashboard-grid">
+
+        <div class="dash-card">
+            <div class="dash-icon">📦</div>
+            <h3>Pedidos hoy</h3>
+            <p>{{ stats.today }}</p>
+        </div>
+
+        <div class="dash-card">
+            <div class="dash-icon">🍽️</div>
+            <h3>Total pedidos</h3>
+            <p>{{ stats.total }}</p>
+        </div>
+
+        <div class="dash-card">
+            <div class="dash-icon">⭐</div>
+            <h3>Platos activos</h3>
+            <p>{{ stats.dishes }}</p>
+        </div>
+
+    </div>
+
+    <!-- Botones -->
+    <div class="admin-options">
+        <a class="btn-primary" href="{{ url_for('admin_orders') }}">Gestionar Pedidos</a>
+        <a class="btn-primary" href="{{ url_for('admin_dishes') }}">Editar Platos</a>
+    </div>
+
+    <div class="admin-exit">
+        <a class="btn-ghost" href="{{ url_for('logout') }}">Salir</a>
+    </div>
+
+</div>
+
+{% endblock %}

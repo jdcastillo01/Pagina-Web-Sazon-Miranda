@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block title %}Gracias{% endblock %}
+{% block content %}
+<div class="box">
+  <h2>Gracias</h2>
+  <p>Tu pedido fue registrado y se abrió WhatsApp para finalizar.</p>
+  <a class="btn-primary" href="{{ url_for('menu') }}">Volver al menú</a>
+</div>
+{% endblock %}

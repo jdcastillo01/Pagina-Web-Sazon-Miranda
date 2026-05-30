@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% block title %}Admin - Platos{% endblock %}
+{% block content %}
+
+<div class="admin-container">
+
+  <h2 class="admin-title">Editar   Platos</h2>
+
+  <h3>Agregar Nuevo Plato</h3>
+
+  <form method="post" enctype="multipart/form-data" class="admin-form">
+    <input type="hidden" name="action" value="add">
+
+    <label>Nombre:</label>
+    <input name="name" required>
+
+    <label>Descripción:</label>
+    <input name="description">
+
+    <label>Precio (USD):</label>
+    <input name="price_usd" required>
+
+    <label>Imagen:</label>
+    <input type="file" name="image">
+
+    <button class="btn-primary">Agregar</button>
+  </form>
+
+  <h3 style="margin-top: 40px;">Platos Existentes</h3>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Imagen</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      {% for d in dishes %}
+      <tr>
+        <form method="post" enctype="multipart/form-data" class="admin-form">
+          <td>
+            {{ d.id }}
+            <input type="hidden" name="id" value="{{ d.id }}">
+          </td>
+
+          <td>
+            {% if d.image_path %}
+              <img src="{{ url_for('static', filename=d.image_path) }}" class="table-img">
+            {% else %}
+              <div style="width:70px;height:55px;border-radius:10px;background:#555;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:0.8rem;">
+                Sin imagen
+              </div>
+            {% endif %}
+          </td>
+
+          <td><input name="name" value="{{ d.name }}"></td>
+          <td><input name="description" value="{{ d.description }}"></td>
+          <td><input name="price_usd" value="{{ d.price_usd }}"></td>
+
+          <td>
+            <div class="btn-row">
+              <label>
+                <input type="file" name="image" class="btn-small">
+              </label>
+
+              <button name="action" value="edit" class="btn-small btn-edit">Guardar</button>
+              <button name="action" value="delete" class="btn-small btn-danger" onclick="return confirm('¿Eliminar plato?')">Eliminar</button>
+            </div>
+          </td>
+
+        </form>
+      </tr>
+      {% endfor %}
+
+    </tbody>
+  </table>
+
+  <br>
+  <a class="btn-ghost" href="{{ url_for('admin_dashboard') }}">Volver</a>
+
+</div>
+
+{% endblock %}

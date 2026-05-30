@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallax Example</title>
+  <style>
+    /* Estilos para la sección con parallax */
+    .parallax {
+      /* Imagen de fondo */
+      background-image: url('https://via.placeholder.com/1500'); /* Cambia la URL por tu imagen */
+      height: 100vh;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    /* Estilos para el contenido principal */
+    .content {
+      text-align: center;
+      padding: 100px;
+      background-color: rgba(0, 0, 0, 0.5); /* Fondo translúcido */
+      color: white;
+    }
+
+    .content h1 {
+      font-size: 3em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sección Parallax -->
+  <div class="parallax"></div>
+
+  <!-- Contenido principal -->
+  <div class="content">
+    <h1>Bienvenido a nuestra web con Parallax</h1>
+    <p>Desliza hacia abajo para ver el efecto parallax.</p>
+  </div>
+
+  <div class="parallax"></div>
+
+</body>
+</html>

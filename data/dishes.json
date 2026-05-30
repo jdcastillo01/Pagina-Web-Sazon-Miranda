@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "name": "Hallaca",
+        "description": "Plato Navideño Tradicional",
+        "price_usd": 4.0,
+        "image_path": "uploads/HALLACA.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Pabellon Criollo",
+        "description": "Plato Típico Venezolano ",
+        "price_usd": 8.0,
+        "image_path": "uploads/PABELLON.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Pastel de Chucho",
+        "description": "Plato Tradicional Hecho a Base de Pescado",
+        "price_usd": 12.0,
+        "image_path": "uploads/PASTEL_DE_CHUCHO.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Ensalada de Gallina",
+        "description": "Ensalada Navideña Tradicional",
+        "price_usd": 4.0,
+        "image_path": "uploads/ENSALADA_DE_GALLINA.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Pan de Jamón",
+        "description": "Exquisito Pan de Jamón Venezolano",
+        "price_usd": 10.0,
+        "image_path": "uploads/PAN_DE_JAMON.jpg"
+    },
+    {
+        "id": 6,
+        "name": "Pasticho",
+        "description": "Plato Típico Venezolano ",
+        "price_usd": 8.0,
+        "image_path": "uploads/PASTICHO.jpg"
+    }
+]

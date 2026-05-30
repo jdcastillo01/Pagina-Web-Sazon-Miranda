@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block title %}Admin - Pedidos{% endblock %}
+{% block content %}
+
+<div class="admin-container">
+
+  <h2 class="admin-title">Gestión de Pedidos</h2>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Teléfono</th>
+        <th>Plato</th>
+        <th>Cant.</th>
+        <th>Horario</th>
+        <th>Fecha registro</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+    {% for o in orders %}
+    <tr>
+      <form method="post" class="admin-form">
+        <td>
+          {{ o.id }}
+          <input type="hidden" name="id" value="{{ o.id }}">
+        </td>
+
+        <td><input name="name" value="{{ o.customer_name }}"></td>
+
+        <td><input name="phone" value="{{ o.customer_phone }}"></td>
+
+        <td><input name="dish" value="{{ o.dish_name }}"></td>
+
+        <td><input type="number" name="qty" min="1" value="{{ o.quantity }}"></td>
+
+        <td><input name="schedule" value="{{ o.schedule }}"></td>
+
+        <td>{{ o.created_at }}</td>
+
+        <td>
+          <div class="btn-row">
+            <button name="action" value="edit" class="btn-small btn-edit">Guardar</button>
+            <button name="action" value="delete" class="btn-small btn-danger" onclick="return confirm('¿Eliminar pedido?')">Eliminar</button>
+          </div>
+        </td>
+
+      </form>
+    </tr>
+    {% endfor %}
+
+    </tbody>
+  </table>
+
+  <br>
+  <a class="btn-ghost" href="{{ url_for('admin_dashboard') }}">Volver</a>
+
+</div>
+
+{% endblock %}

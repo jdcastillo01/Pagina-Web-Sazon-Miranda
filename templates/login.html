@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+
+<div class="box admin-container" style="max-width:540px; margin:40px auto;">
+  <h2 class="admin-title">Iniciar sesión</h2>
+
+  <form method="post" class="admin-form">
+    <label>Correo</label>
+    <input name="email" type="email" required>
+
+    <label>Contraseña</label>
+    <input name="password" type="password" required>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;">
+      <button class="btn-primary" type="submit">Entrar</button>
+      <a class="btn-ghost" href="{{ url_for('register') }}">Crear cuenta</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

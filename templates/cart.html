@@ -1,0 +1,202 @@
+{% extends "layout.html" %}
+{% block title %}Carrito{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="admin-title">Tu Carrito</h1>
+
+    <div class="admin-container" style="margin-top:30px;">
+
+        {% if items %}
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Plato</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td><img src="{{ item.image }}" class="table-img"></td>
+                    <td>{{ item.name }}</td>
+                    <td>${{ "%.2f"|format(item.price) }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('update_cart') }}">
+                            <input type="hidden" name="dish_id" value="{{ item.id }}">
+                            <input type="number" name="qty" min="1" value="{{ item.qty }}" style="width:60px;">
+                            <button class="btn-primary" style="margin-left:6px;">OK</button>
+                        </form>
+                    </td>
+                    <td>${{ "%.2f"|format(item.total) }}</td>
+                    <td>
+                        <a href="{{ url_for('remove_cart', dish_id=item.id) }}" class="btn-ghost">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- DELIVERY -->
+        <div style="margin-top:25px; display:flex; gap:25px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+
+            <div style="max-width:420px;">
+                <h3>Dirección de entrega</h3>
+                <input id="addressInput" type="text" placeholder="Ej: Sector cerca / media / lejos"
+                       style="width:100%; padding:10px; border-radius:8px; border:none; background:#2c2b27; color:#f5e4c3;">
+
+                <div style="margin-top:8px;">
+                    <button id="calcDeliveryBtn" class="btn-secondary">Calcular Delivery</button>
+                    <span id="deliveryInfo" style="margin-left:12px;color:#e4d4b5;"></span>
+                </div>
+            </div>
+
+            <div style="text-align:right;">
+                <p style="color:#d4c7b8;">Subtotal: $<span id="subtotalVal">{{ "%.2f"|format(subtotal) }}</span></p>
+                <p style="color:#d4c7b8;">Delivery: $<span id="deliveryVal">0.00</span></p>
+                <h3 style="color:#f5e4c3;">Total: $<span id="totalVal">{{ "%.2f"|format(subtotal) }}</span></h3>
+            </div>
+
+        </div>
+
+        <hr style="margin:20px 0; border-color:rgba(255,255,255,0.08);">
+
+        <!-- MÉTODO DE PAGO -->
+        <h3>Método de pago</h3>
+        <form id="checkoutForm">
+            <label style="display:block;">
+                <input type="radio" name="payment" value="efectivo" checked> Efectivo
+            </label>
+            <label style="display:block; margin-top:6px;">
+                <input type="radio" name="payment" value="pago_movil"> Pago Móvil
+            </label>
+
+            <div class="delivery-section">
+                <h3>Fecha del Pedido</h3>
+                <input type="date" id="order_date" required
+                 style="padding: 10px; border-radius: 8px; margin-bottom: 15px; width: 20%;">
+            </div>
+
+            <div style="margin-top:15px; display:flex; gap:12px;">
+                <button type="button" id="placeOrderBtn" class="btn-primary">Finalizar pedido</button>
+                <a class="btn-ghost" href="{{ url_for('clear_cart') }}">Vaciar carrito</a>
+            </div>
+        </form>
+
+        {% else %}
+        <p style="text-align:center; color:#d4c7b8;">Tu carrito está vacío.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+const calcBtn = document.getElementById("calcDeliveryBtn");
+const addressInput = document.getElementById("addressInput");
+const subtotalVal = parseFloat(document.getElementById("subtotalVal")?.innerText || 0);
+const deliveryVal = document.getElementById("deliveryVal");
+const totalVal = document.getElementById("totalVal");
+
+let currentDelivery = 0;
+
+// --- CALCULAR DELIVERY (modo offline) ---
+calcBtn?.addEventListener("click", async () => {
+    const address = addressInput.value.trim();
+    if (!address) { alert("Ingresa tu dirección"); return; }
+
+    calcBtn.disabled = true;
+    calcBtn.innerText = "Calculando...";
+
+    try {
+        const res = await fetch("{{ url_for('calculate_delivery') }}", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ address })
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+            alert(data.error);
+        } else {
+            currentDelivery = parseFloat(data.delivery_cost);
+
+            deliveryVal.innerText = currentDelivery.toFixed(2);
+            const total = subtotalVal + currentDelivery;
+            totalVal.innerText = total.toFixed(2);
+        }
+
+    } catch (e) {
+        alert("Error calculando delivery");
+    }
+
+    calcBtn.disabled = false;
+    calcBtn.innerText = "Calcular Delivery";
+});
+
+
+
+// --- FINALIZAR PEDIDO (enviar a WhatsApp) ---
+document.getElementById("placeOrderBtn")?.addEventListener("click", async () => {
+
+    // obtener items de la tabla
+    const rows = document.querySelectorAll(".admin-table tbody tr");
+    let items = [];
+
+    rows.forEach(r => {
+        const name = r.querySelector("td:nth-child(2)").innerText.trim();
+        const price = parseFloat(r.querySelector("td:nth-child(3)").innerText.replace("$",""));
+        const qty = parseInt(r.querySelector("input[name='qty']").value);
+
+        items.push({ name, price, qty });
+    });
+
+    const payment = document.querySelector("input[name='payment']:checked").value;
+    const address = addressInput.value.trim();
+
+    const payload = {
+        address,
+        payment_method: payment,
+        delivery_cost: currentDelivery,
+        items,
+        order_date: document.getElementById("order_date").value
+    };
+
+    const res = await fetch("{{ url_for('checkout') }}", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+
+    if (data.error) {
+        alert(data.error);
+        return;
+    }
+
+    if (data.next === "wa") {
+        window.open(data.url, "_blank");
+        window.location.href = "{{ url_for('thanks') }}";
+    }
+});
+
+</script>
+
+{% endblock %}
+
+
+

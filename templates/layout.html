@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Mi Restaurante{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="top-nav">
+      <a href="{{ url_for('menu') }}" class="nav-link">Menú</a>
+      <a href="{{ url_for('admin') }}" class="nav-link">Admin</a>
+      <a href="{{ url_for('cart') }}" class="nav-link">🛒</a>
+       {% if session.get('user_id') %}
+    
+    <a href="{{ url_for('logout') }}" class="nav-link">Salir</a>
+  {% else %}
+    <a href="{{ url_for('login') }}" class="nav-link">Inicio de Sesion</a>
+    
+  {% endif %}
+
+  
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="box">
+          {% for m in messages %}
+            <p>{{ m }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  
+  
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

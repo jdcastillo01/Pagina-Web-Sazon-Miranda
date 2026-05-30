@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}Hacer Pedido{% endblock %}
+{% block content %}
+<h2>Hacer Pedido</h2>
+
+<form method="POST" class="form" target="_blank">
+
+<label>Nombre:</label>
+<input name="name" required>
+
+<label>Teléfono:</label>
+<input name="phone" required>
+
+<label>Plato:</label>
+<input name="dish" value="{{ request.args.get('dish','') }}" readonly>
+
+<label>Cantidad:</label>
+<input name="qty" type="number" value="{{ request.args.get('qty','1') }}" min="1" required>
+
+<label>Horario de entrega:</label>
+<input type="datetime-local" name="schedule" required>
+
+<button type="submit">Enviar Pedido</button>
+
+</form>
+{% endblock %}
